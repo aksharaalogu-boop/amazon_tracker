@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommended Products</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <h1>Recommended for You</h1>
+    <div th:each="product : ${recommendations}">
+        <h3 th:text="${product.name}">Product Name</h3>
+        <p><strong>Price:</strong> <span th:text="${product.price}">$99.99</span></p>
+        <p><strong>Description:</strong> <span th:text="${product.description}">Product description</span></p>
+        <a th:href="${product.link}" target="_blank">View on Amazon</a>
+        <hr>
+    </div>
+    <a href="/">Back to Home</a>
+</body>
+</html>

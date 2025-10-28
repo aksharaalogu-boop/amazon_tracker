@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Reviews</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <h1>Product Reviews</h1>
+    <div th:each="review : ${reviews}">
+        <h3 th:text="${review.productName}">Product Name</h3>
+        <p><strong>Rating:</strong> <span th:text="${review.rating}">5</span>/5</p>
+        <p><strong>Comment:</strong> <span th:text="${review.comment}">Great product!</span></p>
+        <p><strong>Reviewer:</strong> <span th:text="${review.reviewerName}">Anonymous</span></p>
+        <hr>
+    </div>
+    <a href="/">Back to Home</a>
+</body>
+</html>
